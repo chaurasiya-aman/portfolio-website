@@ -1,0 +1,141 @@
+.certs {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.certs__header {
+   margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.certs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.cert-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.certs--visible .cert-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cert-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.cert-card:hover .cert-card__bar {
+  opacity: 1;
+}
+
+.cert-card__icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.cert-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cert-card__title {
+  font-family: "DM Sans", sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-card__issuer {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.cert-card__meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.cert-card__date {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.cert-card__id {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: "Courier New", monospace;
+}
+
+.cert-card__arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition:
+    color var(--transition),
+    transform var(--transition);
+}
+
+.cert-card:hover .cert-card__arrow {
+  color: var(--text-primary);
+  transform: translate(2px, -2px);
+}
+
+/* Colored bottom bar */
+.cert-card__bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+@media (max-width: 768px) {
+  .certs__grid {
+    grid-template-columns: 1fr;
+  }
+  .cert-card__id {
+    display: none;
+  }
+}
