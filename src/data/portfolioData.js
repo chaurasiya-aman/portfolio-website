@@ -14,23 +14,28 @@ export const personalInfo = {
 
 export const skills = [
   {
+    category: "Programming & Problem Solving",
+    icon: "FaLaptopCode",
+    items: ["DSA", "Java", "C++", "C"],
+  },
+  {
     category: "Frontend",
-    icon: "🎨",
+    icon: "FaPalette",
     items: ["React", "HTML", "CSS", "JavaScript", "Tailwind CSS"],
   },
   {
     category: "Backend",
-    icon: "⚙️",
+    icon: "FaServer",
     items: ["Node.js", "Express", "REST APIs", "JWT Authentication"],
   },
   {
     category: "Database",
-    icon: "🗄️",
+    icon: "FaDatabase",
     items: ["MongoDB", "MySQL"],
   },
   {
     category: "Tools",
-    icon: "🛠️",
+    icon: "FaTools",
     items: ["Git", "GitHub", "Postman", "VS Code"],
   },
 ];
