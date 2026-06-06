@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import "./Hero.css";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
+import profileImg from "../assets/profile.jpeg";
 
 const socials = [
   {
@@ -97,15 +98,14 @@ export default function Hero({ info }) {
 
         <div className="hero__visual">
           <div className="hero__avatar-wrap">
-            <div className="hero__avatar-ring" />
+            <div className="hero__avatar-ring"></div>
+
             <div className="hero__avatar">
-              <span>
-                {info.name
-                  .split(" ")
-                  .map((w) => w[0])
-                  .join("")
-                  .slice(0, 2)}
-              </span>
+              <img
+                src={profileImg}
+                alt="Aman Chaurasiya"
+                className="hero__profile"
+              />
             </div>
 
             <div className="hero__float-card hero__float-card--1">
