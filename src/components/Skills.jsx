@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import {
   FaLaptopCode,
+  FaCode,
   FaPalette,
   FaServer,
   FaDatabase,
@@ -13,6 +14,7 @@ export default function Skills({ skills }) {
 
   const iconMap = {
     FaLaptopCode,
+    FaCode,
     FaPalette,
     FaServer,
     FaDatabase,

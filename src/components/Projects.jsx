@@ -17,11 +17,10 @@ export default function Projects({ projects }) {
     return () => observer.disconnect();
   }, []);
 
-  const allTags = ["All", ...new Set(projects.flatMap((p) => p.tags))];
   const filtered =
-    filter === "All"
-      ? projects
-      : projects.filter((p) => p.tags.includes(filter));
+    filter === "Featured"
+      ? projects.filter((project) => project.featured)
+      : projects;
 
   return (
     <section id="projects" className="projects" ref={ref}>
@@ -35,11 +34,12 @@ export default function Projects({ projects }) {
           </p>
         </div>
 
-        <div className="projects__filters">
-          {allTags.map((tag) => (
+        <div className="projects__filters" aria-label="Filter projects">
+          {["All", "Featured"].map((tag) => (
             <button
               key={tag}
               className={`projects__filter-btn ${filter === tag ? "active" : ""}`}
+              aria-pressed={filter === tag}
               onClick={() => setFilter(tag)}
             >
               {tag}
@@ -52,13 +52,11 @@ export default function Projects({ projects }) {
             <article
               key={project.title}
               className={`project-card ${project.featured ? "project-card--featured" : ""}`}
-              style={{
-                transitionDelay: `${i * 0.1}s`,
-                background: project.color,
-              }}
+              style={{ "--project-accent": project.accent, transitionDelay: `${i * 0.1}s` }}
             >
               <div className="project-card__top">
                 <div className="project-card__icons">
+                  <span className="project-card__eyebrow">{project.featured ? "Featured" : "Project"}</span>
                   <div
                     className="project-card__dot"
                     style={{ background: project.accent }}
@@ -71,7 +69,7 @@ export default function Projects({ projects }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="project-card__link"
-                      aria-label="View on GitHub"
+                      aria-label={`${project.title} source code on GitHub`}
                     >
                       <svg
                         width="16"
@@ -89,7 +87,7 @@ export default function Projects({ projects }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="project-card__link"
-                      aria-label="View live demo"
+                      aria-label={`Open ${project.title} live demo`}
                     >
                       <svg
                         width="16"

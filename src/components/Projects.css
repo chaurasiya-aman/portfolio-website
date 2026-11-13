@@ -77,6 +77,7 @@
 
 .project-card--featured {
   grid-column: span 1;
+  border-top: 3px solid var(--project-accent, var(--accent));
 }
 
 .project-card__top {
@@ -84,6 +85,9 @@
   align-items: center;
   justify-content: space-between;
 }
+
+.project-card__icons { display: flex; align-items: center; gap: 10px; }
+.project-card__eyebrow { color: var(--accent); font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 
 .project-card__dot {
   width: 10px;

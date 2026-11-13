@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import "./Navbar.css";
 
 const navLinks = [
+  { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
@@ -12,13 +13,36 @@ const navLinks = [
 export default function Navbar({ name }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState(window.location.hash || "#hero");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const sections = navLinks
+      .map(({ href }) => document.querySelector(href))
+      .filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      const current = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (current) setActive(`#${current.target.id}`);
+    }, { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.15, 0.4, 0.7] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   useEffect(() => {
     if (menuOpen) document.body.style.overflow = "hidden";
@@ -41,7 +65,7 @@ export default function Navbar({ name }) {
 
   return (
     <>
-      <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
+      <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`} aria-label="Main navigation">
         <div className="navbar__inner">
           <a
             href="#hero"
@@ -58,6 +82,7 @@ export default function Navbar({ name }) {
                 <a
                   href={l.href}
                   className={`navbar__link ${active === l.href ? "navbar__link--active" : ""}`}
+                  aria-current={active === l.href ? "location" : undefined}
                   onClick={() => handleNav(l.href)}
                 >
                   {l.label}
@@ -73,7 +98,9 @@ export default function Navbar({ name }) {
           <button
             className={`navbar__hamburger ${menuOpen ? "open" : ""}`}
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             <span />
             <span />
@@ -83,12 +110,13 @@ export default function Navbar({ name }) {
       </nav>
 
       {/* Mobile menu */}
-      <div className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}>
+      <div id="mobile-navigation" aria-hidden={!menuOpen} className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}>
         <ul className="mobile-menu__links">
           {navLinks.map((l, i) => (
             <li key={l.href} style={{ animationDelay: `${i * 0.07}s` }}>
               <a
                 href={l.href}
+                tabIndex={menuOpen ? 0 : -1}
                 className="mobile-menu__link"
                 onClick={() => handleNav(l.href)}
               >
@@ -99,6 +127,7 @@ export default function Navbar({ name }) {
         </ul>
         <a
           href="#contact"
+          tabIndex={menuOpen ? 0 : -1}
           className="mobile-menu__cta"
           onClick={() => setMenuOpen(false)}
         >

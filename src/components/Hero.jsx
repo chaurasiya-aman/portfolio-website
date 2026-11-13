@@ -1,29 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./Hero.css";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import profileImg from "../assets/profile.jpeg";
 
-const socials = [
-  {
-    label: "GitHub",
-    href: "https://github.com/chaurasiya-aman",
-    icon: <FaGithub />,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/er-aman-chaurasiya/",
-    icon: <FaLinkedin />,
-  },
-  {
-    label: "Email",
-    href: "https://mail.google.com/mail/?view=cm&fs=1&to=amanchaurasiya2207@gmail.com",
-    icon: <MdEmail />,
-  },
-];
-
 export default function Hero({ info }) {
   const heroRef = useRef(null);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [typedRole, setTypedRole] = useState("");
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -37,6 +21,38 @@ export default function Hero({ info }) {
     if (heroRef.current) observer.observe(heroRef.current);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!info.roles?.length) return undefined;
+    const role = info.roles[roleIndex % info.roles.length];
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const reducedMotionTimeout = window.setTimeout(() => setTypedRole(role), 0);
+      return () => window.clearTimeout(reducedMotionTimeout);
+    }
+    let position = 0;
+    let deleting = false;
+    let timeout;
+    const type = () => {
+      position += deleting ? -1 : 1;
+      setTypedRole(role.slice(0, position));
+      if (position === role.length) {
+        deleting = true;
+        timeout = window.setTimeout(type, 1450);
+      } else if (position === 0 && deleting) {
+        setRoleIndex((index) => (index + 1) % info.roles.length);
+      } else {
+        timeout = window.setTimeout(type, deleting ? 34 : 68);
+      }
+    };
+    timeout = window.setTimeout(type, 250);
+    return () => window.clearTimeout(timeout);
+  }, [info.roles, roleIndex]);
+
+  const socials = [
+    { label: "GitHub", href: info.github, icon: <FaGithub /> },
+    { label: "LinkedIn", href: info.linkedin, icon: <FaLinkedin /> },
+    { label: "Email", href: `mailto:${info.email}`, icon: <MdEmail /> },
+  ];
 
   return (
     <section id="hero" className="hero" ref={heroRef}>
@@ -54,8 +70,9 @@ export default function Hero({ info }) {
           </h1>
 
           <h2 className="hero__role">{info.role}</h2>
+          <p className="hero__typed" aria-hidden="true">{typedRole}<span className="hero__type-caret" /></p>
 
-          <p className="hero__bio">{info.bio}</p>
+          <p className="hero__bio">{info.tagline}</p>
 
           <div className="hero__actions">
             <a href="#projects" className="hero__btn hero__btn--primary">
@@ -72,9 +89,8 @@ export default function Hero({ info }) {
             </a>
 
             <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=amanchaurasiya2207@gmail.com"
+              href={`mailto:${info.email}`}
               className="hero__btn hero__btn--ghost"
-              target="_blank"
             >
               Get In Touch
             </a>
@@ -105,6 +121,7 @@ export default function Hero({ info }) {
                 src={profileImg}
                 alt="Aman Chaurasiya"
                 className="hero__profile"
+                fetchPriority="high"
               />
             </div>
 

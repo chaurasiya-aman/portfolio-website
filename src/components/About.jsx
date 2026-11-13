@@ -1,30 +1,7 @@
 import { useEffect, useRef } from "react";
 import "./About.css";
 
-const stats = [
-  { value: "2+", label: "Full-Stack Projects" },
-  { value: "MERN + DSA", label: "Core Skills" },
-  { value: "AI + Backend", label: "Exploring" },
-  { value: "5+", label: "Technologies Used" },
-];
-
-const info = {
-  name: "Aman Chaurasiya",
-  role: "Full Stack Developer (MERN Stack Enthusiast)",
-  location: "India",
-  email: "amanchaurasiya2207@gmail.com",
-  bio: `Software Developer focused on building scalable web applications and solving real-world problems.
-
-        I am a Computer Science undergraduate with a strong interest in full-stack development and Data Structures & Algorithms (C++).
-
-        I enjoy building end-to-end applications using HTML, CSS, JavaScript, Node.js, Express, and REST APIs.
-
-        I also work on authentication systems like JWT and bcrypt and am actively exploring AI integration in web applications.
-
-        My goal is to grow as a full-stack developer by building practical, production-ready projects and gaining real industry experience through internships.`,
-};
-
-export default function About() {
+export default function About({ info, skills, projects }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -54,10 +31,10 @@ export default function About() {
             behind the code
           </h2>
 
-          <p className="about__bio">{info.bio}</p>
+          <p className="about__bio">{info.about}</p>
 
           <p className="about__detail">
-            I enjoy building full-stack applications end-to-end, including APIs, backend logic, databases, and clean responsive UIs, with a focus on scalability and user experience.
+            {info.tagline}
           </p>
 
           {/* META INFO */}
@@ -109,7 +86,12 @@ export default function About() {
 
         {/* RIGHT STATS */}
         <div className="about__stats">
-          {stats.map((s, i) => (
+          {[
+            { value: String(projects.length), label: "Projects" },
+            { value: String(projects.filter((project) => project.featured).length), label: "Featured projects" },
+            { value: String(skills.length), label: "Skill areas" },
+            { value: String(skills.reduce((total, group) => total + group.items.length, 0)), label: "Listed technologies" },
+          ].map((s, i) => (
             <div
               key={s.label}
               className="about__stat-card"

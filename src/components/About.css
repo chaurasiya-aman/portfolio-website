@@ -1,15 +1,3 @@
-:root {
-  --surface: #f9f9f8;
-  --bg: #ffffff;
-  --border: rgba(0, 0, 0, 0.1);
-  --text-primary: #1a1a1a;
-  --text-secondary: #4a4a4a;
-  --text-muted: #888888;
-  --radius-md: 8px;
-  --transition: 0.2s ease;
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-}
-
 /* ── SECTION ── */
 .about {
   background: var(--surface);
