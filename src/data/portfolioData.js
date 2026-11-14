@@ -19,7 +19,7 @@ export const skills = [
   {
     category: "Programming Languages",
     icon: "FaLaptopCode",
-    items: ["Java", "JavaScript", "C++", "Python (Basic)"],
+    items: ["Java", "C++", "JavaScript", "Python"],
   },
   {
     category: "CS Fundamentals & Problem Solving",

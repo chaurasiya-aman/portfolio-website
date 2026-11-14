@@ -125,30 +125,6 @@ export default function Hero({ info }) {
               />
             </div>
 
-            <div className="hero__float-card hero__float-card--1">
-              <span className="hero__float-icon">💻</span>
-              <div>
-                <div className="hero__float-title">Full Stack</div>
-                <div className="hero__float-sub">MERN Developer</div>
-              </div>
-            </div>
-
-            <div className="hero__float-card hero__float-card--2">
-              <span className="hero__float-icon">🚀</span>
-              <div>
-                <div className="hero__float-title">Projects</div>
-                <div className="hero__float-sub">TravelNest</div>
-                <div className="hero__float-sub">eKart</div>
-              </div>
-            </div>
-
-            <div className="hero__float-card hero__float-card--3">
-              <span className="hero__float-icon">🧠</span>
-              <div>
-                <div className="hero__float-title">DSA</div>
-                <div className="hero__float-sub">C++ Practice</div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

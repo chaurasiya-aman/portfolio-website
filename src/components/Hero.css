@@ -224,49 +224,6 @@
   display: block;
 }
 
-.hero__float-card {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 10px 16px;
-  box-shadow: var(--shadow-md);
-  white-space: nowrap;
-}
-
-.hero__float-card--1 {
-  top: -10px;
-  right: -40px;
-  animation: float 4s ease-in-out infinite;
-}
-.hero__float-card--2 {
-  bottom: 30px;
-  right: -50px;
-  animation: float 4s ease-in-out 1.5s infinite;
-}
-.hero__float-card--3 {
-  bottom: -10px;
-  left: -40px;
-  animation: float 4s ease-in-out 0.8s infinite;
-}
-
-.hero__float-icon {
-  font-size: 20px;
-}
-
-.hero__float-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-.hero__float-sub {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
 .hero__scroll {
   position: absolute;
   bottom: 32px;
@@ -336,32 +293,6 @@
     transform: translate(-50%, -50%);
   }
 
-  .hero__float-card {
-    transform: scale(0.9);
-    padding: 8px 12px;
-  }
-
-  .hero__float-card--1 {
-    top: -45px;
-    left: 60%;
-    right: auto;
-    transform: translateX(-50%);
-  }
-
-  .hero__float-card--2 {
-    right: -45px;
-    top: 90%;
-    bottom: auto;
-    transform: translateY(-50%);
-  }
-
-  .hero__float-card--3 {
-    left: -45px;
-    top: 90%;
-    bottom: auto;
-    transform: translateY(-50%);
-  }
-
   .hero__badge {
     margin: 20px auto 24px;
   }
@@ -377,9 +308,4 @@
   }
 }
 
-@media (max-width: 480px) {
-  .hero__float-card {
-    display: none;
-  }
-}
 

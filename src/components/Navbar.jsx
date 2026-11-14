@@ -5,6 +5,7 @@ const navLinks = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Tech Sphere", href: "#tech-sphere" },
   { label: "Projects", href: "#projects" },
   { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" },
@@ -110,14 +111,14 @@ export default function Navbar({ name }) {
       </nav>
 
       {/* Mobile menu */}
-      <div id="mobile-navigation" aria-hidden={!menuOpen} className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}>
+      <nav id="mobile-navigation" aria-label="Mobile navigation" aria-hidden={!menuOpen} className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}>
         <ul className="mobile-menu__links">
           {navLinks.map((l, i) => (
             <li key={l.href} style={{ animationDelay: `${i * 0.07}s` }}>
               <a
                 href={l.href}
                 tabIndex={menuOpen ? 0 : -1}
-                className="mobile-menu__link"
+                className={`mobile-menu__link ${active === l.href ? "mobile-menu__link--active" : ""}`}
                 onClick={() => handleNav(l.href)}
               >
                 {l.label}
@@ -133,7 +134,7 @@ export default function Navbar({ name }) {
         >
           Hire Me →
         </a>
-      </div>
+      </nav>
     </>
   );
 }

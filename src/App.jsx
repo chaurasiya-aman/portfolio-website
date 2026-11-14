@@ -4,15 +4,14 @@ import {
   personalInfo,
   skills,
   projects,
-  certifications,
 } from "./data/portfolioData";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
+import TechSphere from "./components/TechSphere";
 import Projects from "./components/Projects";
-import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import PointerGlow from "./components/PointerGlow";
@@ -30,7 +29,8 @@ export default function App() {
         <About info={personalInfo} skills={skills} projects={projects} />
         <Skills skills={skills} />
         <Projects projects={projects} />
-        <Certifications certifications={certifications} />
+        <TechSphere />
+        {/* <Certifications certifications={certifications} /> */}
         <Contact info={personalInfo} />
       </main>
 
