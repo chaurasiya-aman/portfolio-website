@@ -7,7 +7,6 @@ const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Tech Sphere", href: "#tech-sphere" },
   { label: "Projects", href: "#projects" },
-  { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" },
 ];
 
