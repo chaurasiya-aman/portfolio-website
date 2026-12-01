@@ -27,7 +27,7 @@ export default function Contact({ info }) {
 
   return (
     <section id="contact" className="contact" ref={ref}>
-      <div className="container contact__inner">
+      <div className="container section-content contact__inner">
         <div className="contact__left">
           <p className="section-label">Get in touch</p>
           <h2 className="section-title">Have a project in mind?</h2>

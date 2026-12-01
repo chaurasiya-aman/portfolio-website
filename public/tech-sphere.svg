@@ -79,7 +79,7 @@
   </defs>
 
   <!-- Background -->
-  <rect width="900" height="420" fill="#f0f1f8" rx="14"/>
+  <rect width="900" height="420" fill="#0d1322" rx="14"/>
 
   <!-- Ambient halo -->
   <circle cx="450" cy="210" r="210" fill="url(#halo-grad)" class="halo-circle" filter="url(#halo-blur)"/>

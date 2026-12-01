@@ -3,50 +3,50 @@ import { FaLaptopCode, FaCode, FaPalette, FaServer, FaDatabase, FaTools, FaJava 
 import { VscVscode } from "react-icons/vsc";
 import {
   SiJavascript, SiCplusplus, SiPython, SiReact, SiRedux,
-  SiHtml5, SiCss, SiTailwindcss, SiBootstrap, SiNodedotjs, SiExpress,
-  SiJsonwebtokens, SiPassport, SiMongodb, SiMysql, SiPrisma, SiGit,
-  SiGithub, SiPostman, SiCloudinary, SiRender, SiVercel,
+  SiTailwindcss, SiBootstrap, SiNodedotjs, SiExpress, SiJsonwebtokens,
+  SiPassport, SiMongodb, SiMysql, SiPrisma, SiGit, SiGithub,
+  SiPostman, SiRender, SiVercel,
 } from "react-icons/si";
 import { LuNetwork, LuBoxes, LuServer, LuPlug, LuShieldCheck, LuLayers, LuDatabase } from "react-icons/lu";
 import "./Skills.css";
 
 const categoryIcons = { FaLaptopCode, FaCode, FaPalette, FaServer, FaDatabase, FaTools };
+const categoryAccents = ["#6366f1", "#22d3ee", "#a78bfa", "#38bdf8", "#818cf8", "#34d399"];
 
 const technologyIcons = {
   Java: [FaJava, "#e76f00"],
   "C++": [SiCplusplus, "#00599c"],
   JavaScript: [SiJavascript, "#f0db4f"],
   Python: [SiPython, "#3776ab"],
+  SQL: [LuDatabase, "#38bdf8"],
   React: [SiReact, "#61dafb"],
+  "React.js": [SiReact, "#61dafb"],
   "Redux Toolkit": [SiRedux, "#764abc"],
-  HTML5: [SiHtml5, "#e34f26"],
-  CSS3: [SiCss, "#1572b6"],
   "Tailwind CSS": [SiTailwindcss, "#06b6d4"],
   Bootstrap: [SiBootstrap, "#7952b3"],
   "Node.js": [SiNodedotjs, "#5fa04e"],
-  "Express.js": [SiExpress, "#353535"],
-  "Data Structures & Algorithms": [LuNetwork, "#5371c8"],
-  OOP: [LuBoxes, "#5371c8"],
-  DBMS: [LuDatabase, "#5371c8"],
-  "Operating Systems": [LuServer, "#5371c8"],
-  "Computer Networks": [LuNetwork, "#5371c8"],
-  "REST APIs": [LuPlug, "#5371c8"],
+  "Express.js": [SiExpress, "#f8fafc"],
+  "REST APIs": [LuPlug, "#22d3ee"],
+  JWT: [SiJsonwebtokens, "#d63aff"],
   "JWT Authentication": [SiJsonwebtokens, "#d63aff"],
-  OAuth2: [LuShieldCheck, "#5371c8"],
+  OAuth2: [LuShieldCheck, "#22d3ee"],
   "Passport.js": [SiPassport, "#34e27a"],
-  "MVC Architecture": [LuLayers, "#5371c8"],
   MongoDB: [SiMongodb, "#47a248"],
-  "MongoDB Atlas": [SiMongodb, "#47a248"],
   MySQL: [SiMysql, "#4479a1"],
-  SQL: [LuDatabase, "#4479a1"],
-  "Prisma ORM": [SiPrisma, "#2d3748"],
+  Prisma: [SiPrisma, "#a78bfa"],
+  "Prisma ORM": [SiPrisma, "#a78bfa"],
+  SQLite: [LuDatabase, "#38bdf8"],
   Git: [SiGit, "#f05032"],
-  GitHub: [SiGithub, "#181717"],
+  GitHub: [SiGithub, "#f8fafc"],
   Postman: [SiPostman, "#ff6c37"],
-  "VS Code": [VscVscode, "#007acc"],
-  Cloudinary: [SiCloudinary, "#3448c5"],
+  "VS Code": [VscVscode, "#38bdf8"],
   Render: [SiRender, "#46e3b7"],
-  Vercel: [SiVercel, "#111111"],
+  Vercel: [SiVercel, "#f8fafc"],
+  OOP: [LuBoxes, "#a78bfa"],
+  DBMS: [LuDatabase, "#22d3ee"],
+  "Operating Systems": [LuServer, "#818cf8"],
+  "Computer Networks": [LuNetwork, "#38bdf8"],
+  "Data Structures & Algorithms": [LuNetwork, "#38bdf8"],
 };
 
 function CategoryHeading({ category, icon, index }) {
@@ -54,13 +54,13 @@ function CategoryHeading({ category, icon, index }) {
     <div className="skills__card-header">
       <span className="skills__icon" aria-hidden="true">{createElement(icon, { className: "skills__icon-svg" })}</span>
       <h3 id={`skill-category-${index}`} className="skills__category">{category}</h3>
+      <span className="skills__count">{String(index + 1).padStart(2, "0")}</span>
     </div>
   );
 }
 
 function SkillLogo({ name, fallback: FallbackIcon }) {
-  const [Icon, color] = technologyIcons[name] || [FallbackIcon, "#5371c8"];
-
+  const [Icon, color] = technologyIcons[name] || [FallbackIcon, "#22d3ee"];
   return (
     <li className="skills__item" style={{ "--skill-brand": color }}>
       <Icon className="skills__item-icon" aria-hidden="true" focusable="false" />
@@ -78,48 +78,35 @@ export default function Skills({ skills }) {
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) section.classList.add("skills--visible");
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
   return (
     <section id="skills" className="skills" ref={ref}>
-      <div className="container">
-        <div className="skills__header">
-          <p className="section-label">Tech stack</p>
-          <h2 className="section-title">Skills & Technologies</h2>
-          <p className="section-subtitle">The languages, concepts, and tools I use to build software.</p>
-        </div>
+      <div className="container section-content">
+        <header className="skills__header">
+          <p className="section-label">Technical toolkit</p>
+          <h2 className="section-title">Tools for thoughtful engineering.</h2>
+          <p className="section-subtitle">Languages, frameworks, and fundamentals I use to build useful software.</p>
+        </header>
 
         <div className="skills__grid">
           {skills.map((group, index) => {
             const CategoryIcon = categoryIcons[group.icon] || FaCode;
-            const direction = "right";
-            const duration = `${19 + index * 1.6 + group.items.length * 0.55}s`;
-
             return (
-              <section
+              <article
                 key={group.category}
-                className={`skills__card skills__card--${direction}`}
-                style={{ animationDelay: `${index * 0.08}s` }}
+                className="skills__card"
+                style={{ "--skill-delay": `${index * 80}ms`, "--category-accent": categoryAccents[index % categoryAccents.length] }}
                 aria-labelledby={`skill-category-${index}`}
               >
                 <CategoryHeading category={group.category} icon={CategoryIcon} index={index} />
-                <div className="skills__marquee" role="group" aria-label={`${group.category} technologies`} tabIndex={0}>
-                  <div
-                    className={`skills__track skills__track--${direction}`}
-                    style={{
-                      "--skills-marquee-duration": duration,
-                      "--skills-row-delay": `${index}s`,
-                    }}
-                  >
-                    <ul className="skills__items">
-                      {group.items.map((item) => <SkillLogo key={item} name={item} fallback={CategoryIcon} />)}
-                    </ul>
-                  </div>
-                </div>
-              </section>
+                <ul className="skills__items" aria-label={`${group.category} technologies`}>
+                  {group.items.map((item) => <SkillLogo key={item} name={item} fallback={CategoryIcon} />)}
+                </ul>
+              </article>
             );
           })}
         </div>

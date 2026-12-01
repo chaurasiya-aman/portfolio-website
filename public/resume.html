@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aman Chaurasiya | Resume</title>
+  <style>
+    @page { size: A4; margin: 11mm 13mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #25283a; font: 9.2pt/1.35 Arial, Helvetica, sans-serif; }
+    a { color: #4652b9; text-decoration: none; }
+    header { padding: 0 0 9px; border-bottom: 2px solid #4b55c5; }
+    h1 { margin: 0; color: #20243a; font: 30pt/1.05 Georgia, serif; letter-spacing: -.7px; }
+    .headline { margin: 5px 0 8px; color: #4b55c5; font-size: 11pt; font-weight: 700; }
+    .contact { display: flex; flex-wrap: wrap; gap: 4px 12px; color: #555b70; font-size: 8.3pt; }
+    section { margin-top: 10px; }
+    h2 { margin: 0 0 5px; color: #4b55c5; font-size: 9pt; letter-spacing: 1.2px; text-transform: uppercase; }
+    p { margin: 0; }
+    .edu { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .edu strong { font-size: 10pt; }
+    .muted { color: #62677a; }
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; }
+    .skills p { break-inside: avoid; }
+    .skills strong { color: #30344a; }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 16px; }
+    article { break-inside: avoid; }
+    article h3 { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 2px; color: #20243a; font-size: 10pt; }
+    article h3 span { color: #777c90; font-size: 8pt; font-weight: 400; }
+    article p { color: #555b70; }
+    .stack { margin-top: 3px; color: #74798b; font-size: 8pt; }
+    .problem { display: flex; align-items: center; gap: 8px; }
+    .problem strong { color: #20243a; font-size: 12pt; }
+    @media screen {
+      body { max-width: 210mm; min-height: 297mm; margin: 20px auto; padding: 11mm 13mm; box-shadow: 0 4px 28px #20243a20; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aman Chaurasiya</h1>
+    <p class="headline">Software Developer | Full Stack Developer | Backend Enthusiast</p>
+    <div class="contact">
+      <a href="mailto:amanchaurasiya2207@gmail.com">amanchaurasiya2207@gmail.com</a>
+      <a href="https://github.com/chaurasiya-aman">GitHub</a>
+      <a href="https://www.linkedin.com/in/er-aman-chaurasiya/">LinkedIn</a>
+      <a href="https://leetcode.com/u/ChaurasiyaAman/">LeetCode</a>
+      <span>India</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <p>Computer Science undergraduate pursuing a B.Tech in CSE. Enjoys solving problems and building real-world applications, with interests in backend engineering, full-stack development, APIs, databases, and system design.</p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="edu"><strong>B.Tech in Computer Science and Engineering</strong><span class="muted">October 2023 - May 2027 (Expected)</span></div>
+    <p class="muted">Shri Ramswaroop Memorial College of Engineering &amp; Management | AKTU</p>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills">
+      <p><strong>Programming:</strong> Java, JavaScript, C++, Python (Basic), SQL</p>
+      <p><strong>Frontend:</strong> React.js, Redux Toolkit, Tailwind CSS, Bootstrap</p>
+      <p><strong>Backend:</strong> Node.js, Express.js, REST APIs, JWT, OAuth2, Passport.js</p>
+      <p><strong>Databases:</strong> MongoDB, MySQL, Prisma, SQLite</p>
+      <p><strong>Tools:</strong> Git, GitHub, Postman, VS Code, Render, Vercel</p>
+      <p><strong>Core CS:</strong> OOP, DBMS, Operating Systems, Computer Networks</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected Projects</h2>
+    <div class="projects">
+      <article>
+        <h3>StockFlow <span><a href="https://stockflow-0jd0.onrender.com/login">Live</a> | <a href="https://github.com/chaurasiya-aman/StockFlow">GitHub</a></span></h3>
+        <p>Multi-tenant inventory manager with organization workspaces, tenant isolation, product CRUD, SKU validation, stock tracking, low-stock alerts, and dashboard summaries.</p>
+        <p class="stack">React, Node.js, Express, Prisma, SQLite, JWT</p>
+      </article>
+      <article>
+        <h3>eKart <span><a href="https://e-commerce-ekart.onrender.com">Live</a> | <a href="https://github.com/chaurasiya-aman/eKart-frontend">Frontend</a> | <a href="https://github.com/chaurasiya-aman/eKart-backend">Backend</a></span></h3>
+        <p>E-commerce application with authentication, email verification, role-based access, product management, cart, and an AI customer-support assistant.</p>
+        <p class="stack">React, Redux Toolkit, Node.js, Express, MongoDB, JWT, Cloudinary</p>
+      </article>
+      <article>
+        <h3>TravelNest <span><a href="https://wanderlust-project-ftx2.onrender.com">Live</a> | <a href="https://github.com/chaurasiya-aman/WanderLust-Project">GitHub</a></span></h3>
+        <p>Travel listing platform with account management, property listings, reviews, image uploads, and location-based maps.</p>
+        <p class="stack">Node.js, Express, MongoDB, EJS, Passport.js, Cloudinary</p>
+      </article>
+      <article>
+        <h3>Weather App <span><a href="https://chaurasiya-aman.github.io/weather-app/">Live</a> | <a href="https://github.com/chaurasiya-aman/weather-app">GitHub</a></span></h3>
+        <p>Responsive weather app that provides real-time, location-based updates and city search.</p>
+        <p class="stack">React, JavaScript, Weather API, CSS</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="problem">
+    <h2>Problem Solving</h2>
+    <p><strong>200+</strong> problems solved on <a href="https://leetcode.com/u/ChaurasiyaAman/">LeetCode</a></p>
+  </section>
+</body>
+</html>

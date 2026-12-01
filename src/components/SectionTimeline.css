@@ -1,0 +1,29 @@
+.section-timeline {
+  position: absolute;
+  z-index: 4;
+  inset: 0 auto auto 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.section-timeline__track,
+.section-timeline__progress,
+.section-timeline__glow {
+  fill: none;
+  stroke-linecap: round;
+}
+.section-timeline__track { stroke: rgb(148 163 184 / 15%); stroke-width: 1.5; }
+.section-timeline__glow { stroke: url(#section-timeline-gradient); stroke-width: 5; opacity: .28; filter: url(#section-timeline-blur); }
+.section-timeline__progress { stroke: url(#section-timeline-gradient); stroke-width: 1.5; transition: stroke-dashoffset .12s linear; }
+.section-timeline__node-glow { fill: #22d3ee; opacity: 0; filter: url(#section-timeline-blur); transition: opacity .35s ease; }
+.section-timeline__node-ring { fill: #0b1020; stroke: #64748b; stroke-width: 1.5; transition: stroke .3s ease, r .3s ease; }
+.section-timeline__node-core { fill: #64748b; transition: fill .3s ease; }
+.section-timeline__node.is-active .section-timeline__node-glow { opacity: .8; }
+.section-timeline__node.is-active .section-timeline__node-ring { r: 5.5; stroke: #22d3ee; }
+.section-timeline__node.is-active .section-timeline__node-core { fill: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .section-timeline__progress,
+  .section-timeline__node-glow,
+  .section-timeline__node-ring,
+  .section-timeline__node-core { transition: none; }
+}

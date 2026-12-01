@@ -152,14 +152,27 @@
   box-shadow: var(--shadow-sm);
 }
 
+.hero__btn--resume {
+  min-height: 44px;
+  border: 1px solid transparent;
+  color: var(--accent);
+  padding-inline: 14px;
+}
+
+.hero__btn--resume:hover {
+  border-color: var(--border);
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
 .hero__socials {
   display: flex;
   gap: 10px;
 }
 
 .hero__social {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);

@@ -25,7 +25,7 @@
 .project-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .project-card__eyebrow { color: var(--project-accent); font-size: .68rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 .project-card__links { display: flex; align-items: center; gap: 8px; }
-.project-card__link { display: inline-flex; min-width: 36px; height: 36px; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-secondary); transition: color var(--transition), border-color var(--transition), transform var(--transition); }
+.project-card__link { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-secondary); transition: color var(--transition), border-color var(--transition), transform var(--transition); }
 .project-card__link:hover { transform: translateY(-2px); border-color: var(--project-accent); color: var(--project-accent); }
 .project-card__link--live { color: var(--text-primary); font-size: .74rem; font-weight: 600; }
 .project-card__link--live svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -38,10 +38,11 @@
 .project-carousel__position span:first-child { color: #fff; }
 .project-carousel__position-line { width: 30px; height: 1px; background: #777d99; }
 .project-carousel__dots { display: flex; justify-content: center; gap: 7px; }
-.project-carousel__dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: #737991; cursor: pointer; transition: width .25s ease, background .25s ease; }
-.project-carousel__dot.is-active { width: 26px; background: #b7bbff; }
+.project-carousel__dot { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; padding: 0; border: 0; border-radius: 99px; background: transparent; cursor: pointer; }
+.project-carousel__dot::before { width: 8px; height: 8px; border-radius: 99px; background: #737991; content: ""; transition: width .25s ease, background .25s ease; }
+.project-carousel__dot.is-active::before { width: 26px; background: #b7bbff; }
 .project-carousel__arrows { display: flex; gap: 8px; }
-.project-carousel__arrows button { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #646a82; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; transition: border-color var(--transition), background var(--transition), transform var(--transition); }
+.project-carousel__arrows button { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #646a82; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; transition: border-color var(--transition), background var(--transition), transform var(--transition); }
 .project-carousel__arrows button:hover { transform: translateY(-2px); border-color: #b7bbff; background: #ffffff12; }
 .project-carousel__arrows svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .project-carousel__hint { margin: 13px 0 0; color: #9ca1b6; font-size: .72rem; text-align: center; }
@@ -63,10 +64,13 @@
   .project-showcase__counter { top: 15px; left: 17px; }
   .project-showcase__caption { bottom: 14px; left: 17px; }
   .project-card__body { padding: 21px; }
+  .project-card__top { align-items: flex-start; }
+  .project-card__backend-label { font-size: .7rem; font-weight: 700; }
   .project-card__title { margin-top: 19px; }
   .project-carousel__controls { flex-wrap: wrap; }
-  .project-carousel__dots { order: 3; width: 100%; }
-  .project-carousel__arrows button { width: 40px; height: 40px; }
+  .project-carousel__dots { order: 3; width: 100%; flex-wrap: wrap; }
+  .project-carousel__dots { gap: 2px; }
+  .project-card__top { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-carousel .project-card.project-card--rotating { animation: none; }

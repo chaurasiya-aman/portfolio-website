@@ -1,7 +1,7 @@
 export default function TechSphere() {
   return (
     <section id="tech-sphere" className="tech-sphere">
-      <div className="container">
+      <div className="container section-content">
         <header className="tech-sphere__header">
           <p className="section-label">A closer look at my stack</p>
           <h2 className="section-title">Tech Sphere</h2>

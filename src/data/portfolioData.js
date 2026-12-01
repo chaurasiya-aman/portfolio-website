@@ -1,15 +1,18 @@
 
 export const personalInfo = {
   name: "Aman Chaurasiya",
-  role: "Full Stack Developer",
+  role: "Software Developer",
   tagline:
     "I build scalable full-stack applications, develop efficient backend systems, and integrate AI-powered solutions.",
-  roles: ["Full Stack Developer", "Backend Development", "AI Integration"],
-  about: "Computer Science undergraduate interested in full-stack development, backend engineering, data structures and algorithms, database design, and AI-powered web applications.",
+  roles: ["Full Stack Developer", "Backend Enthusiast", "AI Integration"],
+  about: "Computer Science undergraduate pursuing a B.Tech in CSE. I enjoy solving problems and building real-world applications, with interests in backend engineering, full-stack development, APIs, databases, and system design.",
 
   email: "amanchaurasiya2207@gmail.com",
   github: "https://github.com/chaurasiya-aman",
+  leetcode: "https://leetcode.com/u/ChaurasiyaAman/",
   linkedin: "https://www.linkedin.com/in/er-aman-chaurasiya/",
+  leetcodeSolved: "200+",
+  education: { degree: "B.Tech in Computer Science and Engineering", institution: "Shri Ramswaroop Memorial College of Engineering & Management", university: "AKTU", dates: "October 2023 - May 2027 (Expected)" },
   location: "India",
 
   bio: "Java • MERN Stack • DSA • Backend Development • AI Integration",
@@ -19,28 +22,14 @@ export const skills = [
   {
     category: "Programming Languages",
     icon: "FaLaptopCode",
-    items: ["Java", "C++", "JavaScript", "Python"],
-  },
-  {
-    category: "CS Fundamentals & Problem Solving",
-    icon: "FaCode",
-    items: [
-      "Data Structures & Algorithms",
-      "OOP",
-      "DBMS",
-      "Operating Systems",
-      "Computer Networks",
-    ],
+    items: ["Java", "JavaScript", "C++", "Python", "SQL"],
   },
   {
     category: "Frontend Development",
     icon: "FaPalette",
     items: [
-      "React",
+      "React.js",
       "Redux Toolkit",
-      "HTML5",
-      "CSS3",
-      "JavaScript",
       "Tailwind CSS",
       "Bootstrap",
     ],
@@ -52,16 +41,15 @@ export const skills = [
       "Node.js",
       "Express.js",
       "REST APIs",
-      "JWT Authentication",
+      "JWT",
       "OAuth2",
       "Passport.js",
-      "MVC Architecture",
     ],
   },
   {
     category: "Databases",
     icon: "FaDatabase",
-    items: ["MongoDB", "MySQL", "SQL", "Prisma ORM"],
+    items: ["MongoDB", "MySQL", "Prisma", "SQLite"],
   },
   {
     category: "Tools & Platforms",
@@ -71,11 +59,14 @@ export const skills = [
       "GitHub",
       "Postman",
       "VS Code",
-      "MongoDB Atlas",
-      "Cloudinary",
       "Render",
       "Vercel",
     ],
+  },
+  {
+    category: "Core CS",
+    icon: "FaCode",
+    items: ["OOP", "DBMS", "Operating Systems", "Computer Networks"],
   },
 ];
 
@@ -83,7 +74,7 @@ export const projects = [
   {
     title: "StockFlow",
     description:
-      "Multi-tenant SaaS inventory management system for small businesses, featuring organization-based authentication, product management, stock tracking, low-stock alerts, product search, and dashboard summaries. Implements organization-level data isolation using Prisma ORM.",
+      "Multi-tenant inventory manager for small businesses with organization-specific workspaces and isolated tenant data, product CRUD, SKU validation, stock tracking, low-stock alerts, search, and dashboard summaries.",
 
     tags: [
       "React",
@@ -119,6 +110,7 @@ export const projects = [
     ],
 
     github: "https://github.com/chaurasiya-aman/eKart-frontend",
+    githubBackend: "https://github.com/chaurasiya-aman/eKart-backend",
     live: "https://e-commerce-ekart.onrender.com/",
 
     color: "#F0F7FF",
@@ -128,7 +120,7 @@ export const projects = [
   {
     title: "TravelNest",
     description:
-      "Full-stack travel listing platform built using MVC architecture, allowing users to create accounts, publish property listings, write reviews, and manage stays with secure session-based authentication and image uploads.",
+      "Full-stack travel listing platform built with MVC architecture, allowing users to create accounts, publish property listings, write reviews, and manage stays with secure session-based authentication, image uploads, and location-based maps.",
 
     tags: [
       "Node.js",

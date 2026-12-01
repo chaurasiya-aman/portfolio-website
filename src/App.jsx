@@ -9,9 +9,12 @@ import {
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import Education from "./components/Education";
 import Skills from "./components/Skills";
+import ProblemSolving from "./components/ProblemSolving";
 import TechSphere from "./components/TechSphere";
 import Projects from "./components/Projects";
+import SectionTimeline from "./components/SectionTimeline";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import PointerGlow from "./components/PointerGlow";
@@ -28,10 +31,12 @@ export default function App() {
         <Hero info={personalInfo} />
         <About info={personalInfo} skills={skills} projects={projects} />
         <Skills skills={skills} />
-        <Projects projects={projects} />
         <TechSphere />
-        {/* <Certifications certifications={certifications} /> */}
+        <Education education={personalInfo.education} />
+        <Projects projects={projects} />
+        <ProblemSolving solvedCount={personalInfo.leetcodeSolved} profileUrl={personalInfo.leetcode} githubUrl={personalInfo.github} />
         <Contact info={personalInfo} />
+        <SectionTimeline />
       </main>
 
       <Footer info={personalInfo} />

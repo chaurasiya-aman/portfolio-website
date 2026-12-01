@@ -226,7 +226,7 @@
   .navbar__link { padding-inline: 9px; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .navbar__links,
   .navbar__cta {
     display: none;

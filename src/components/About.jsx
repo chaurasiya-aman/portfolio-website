@@ -21,7 +21,7 @@ export default function About({ info, skills, projects }) {
 
   return (
     <section id="about" className="about" ref={ref}>
-      <div className="container about__inner">
+      <div className="container section-content about__inner">
         {/* LEFT CONTENT */}
         <div className="about__text">
           <p className="section-label">About Me</p>

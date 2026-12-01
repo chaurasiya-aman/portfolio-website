@@ -1,12 +1,15 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 import "./Footer.css";
 
 const links = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Tech Sphere", href: "#tech-sphere" },
+  { label: "Education", href: "#education" },
   { label: "Projects", href: "#projects" },
-  { label: "Certifications", href: "#certifications" },
+  { label: "Problem Solving", href: "#problem-solving" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -30,6 +33,7 @@ export default function Footer({ info }) {
         <div className="footer__socials">
           <a href={info.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
           <a href={info.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+          <a href={info.leetcode} target="_blank" rel="noopener noreferrer" aria-label="LeetCode"><SiLeetcode /></a>
           <a href={`mailto:${info.email}`} aria-label="Email">Email</a>
         </div>
         <p className="footer__copy">© {year} {info.name}</p>
